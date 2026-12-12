@@ -25,7 +25,7 @@ const siteConfig = {
     name: "Rahul Singh Bhadauriya",
     facebookUrl: "https://www.facebook.com/rsb27official",
     // Iframe src urls
-    facebookWidgetSrc: "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Frsb27official&tabs=timeline&width=340&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId",
+    facebookWidgetSrc: "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Frsb27official&tabs=timeline&width=340&height=380&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true",
   },
 
   // Organization Widgets

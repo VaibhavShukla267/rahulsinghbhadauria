@@ -2,13 +2,15 @@
 import { getImages } from '@/utils/galleryData'
 import React, { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
+import Container from '@/components/Container'
 import { Skeleton } from "@/components/ui/skeleton"
 import { ImageModal } from '@/components/ImageModal'
-import { ImageIcon } from 'lucide-react'
+import { Maximize2 } from 'lucide-react'
 import { useTranslation } from '@/contexts/TranslationContext'
 
 function GalleryPage() {
-  const {t} = useTranslation()
+  const { t, language } = useTranslation();
+  const isEn = language === 'en';
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
@@ -22,13 +24,13 @@ function GalleryPage() {
   const lastImageRef = (node) => {
     if (loading) return;
     if (observer.current) observer.current.disconnect();
-    
+
     observer.current = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting && hasMore) {
         setPage(prevPage => prevPage + 1);
       }
     });
-    
+
     if (node) observer.current.observe(node);
   };
 
@@ -37,7 +39,7 @@ function GalleryPage() {
       try {
         setLoading(true);
         const res = await getImages();
-        
+
         if (!res || res.length === 0) {
           setError('No images found in the gallery');
           return;
@@ -65,83 +67,88 @@ function GalleryPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-red-600 mb-4">Error Loading Gallery</h2>
-          <p className="text-gray-600">{error}</p>
-        </div>
+      <div className="py-24 flex items-center justify-center">
+        <Container>
+          <div className="text-center bg-[#FDFBF7] rounded-xl border border-[#1F1B16]/10 p-8 max-w-md mx-auto">
+            <h2 className="text-2xl text-[#641526] mb-2">Error Loading Gallery</h2>
+            <p className="text-sm text-[#5E554A]">{error}</p>
+          </div>
+        </Container>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="flex items-center flex-col">
-        <h1 className="text-4xl font-bold pt-10 pb-8"><ImageIcon className="inline-block mr-2" />{t('gallery.heading')}</h1>
-        <div className="w-[100px] h-[10px] bg-primary rounded-3xl mb-10 relative -top-4"></div>
-      </div>
-      
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {loading ? (
-          // Skeleton loading state
-          Array.from({ length: 12 }).map((_, index) => (
-            <div key={index} className="relative group overflow-hidden rounded-lg shadow-lg">
-              <Skeleton className="aspect-square w-full" />
-            </div>
-          ))
-        ) : (
-          images.slice(0, page * imagesPerPage).map((img, index) => (
-            <div
-              key={index}
-              ref={index === images.slice(0, page * imagesPerPage).length - 1 ? lastImageRef : null}
-              className="relative group overflow-hidden rounded-lg shadow-lg transition-all duration-500 hover:scale-105"
-            >
-              <div className="aspect-square relative">
-                {!loadedImages[index] && (
-                  <Skeleton className="absolute inset-0" />
-                )}
-                <Image
-                  src={img}
-                  alt={`Gallery image ${index + 1}`}
-                  fill
-                  className={`object-cover transition-all duration-500 ${
-                    loadedImages[index] ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-                  } cursor-pointer sm:group-hover:opacity-75`}
-                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  unoptimized
-                  priority={index < 4}
-                  onLoad={() => handleImageLoad(index)}
-                  onClick={() => setSelectedImage(img)}
-                  onError={(e) => {
-                    console.error(`Error loading image ${index}:`, img);
-                    e.target.style.display = 'none';
-                  }}
-                />
-              </div>
-              <div className="absolute inset-0 bg-black/50 opacity-0 hidden sm:flex group-hover:opacity-100 transition-all duration-300 items-center justify-center">
-                <button 
-                  className="opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 bg-white text-black px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-100"
-                  onClick={() => setSelectedImage(img)}
-                >
-                  View Image
-                </button>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
-
-      {!loading && !hasMore && images.length > 0 && (
-        <div className="text-center py-8 text-gray-600">
-          No more images to load
+    <div className="py-12 sm:py-16">
+      <Container>
+        <div className="mb-8 border-b border-[#C79A45]/40 pb-4">
+          <div className="flex items-center gap-2 text-sm font-medium text-[#7B7266] mb-1.5">
+            <span className="w-2 h-2 bg-[#641526] rounded-[1px] shrink-0" aria-hidden="true" />
+            <span>{t('common.gallery') || "गैलरी"}</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl text-[#1F1B16] leading-tight">
+            {t('gallery.heading')}
+          </h1>
         </div>
-      )}
 
-      <ImageModal
-        isOpen={!!selectedImage}
-        onClose={() => setSelectedImage(null)}
-        imageUrl={selectedImage}
-      />
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {loading ? (
+            Array.from({ length: 8 }).map((_, index) => (
+              <div key={index} className="overflow-hidden rounded-xl border border-[#1F1B16]/10 bg-[#FDFBF7]">
+                <Skeleton className="aspect-square w-full bg-[#EFE9DF]" />
+              </div>
+            ))
+          ) : (
+            images.slice(0, page * imagesPerPage).map((img, index) => (
+              <div
+                key={index}
+                ref={index === images.slice(0, page * imagesPerPage).length - 1 ? lastImageRef : null}
+                onClick={() => setSelectedImage(img)}
+                className="relative group overflow-hidden rounded-xl shadow-[0_1px_2px_rgba(31,27,22,0.05)] border border-[#1F1B16]/10 hover:border-[#C79A45]/60 bg-[#FDFBF7] cursor-pointer transition-colors duration-150"
+              >
+                <div className="aspect-square relative bg-[#EFE9DF]">
+                  {!loadedImages[index] && (
+                    <Skeleton className="absolute inset-0 bg-[#EFE9DF]" />
+                  )}
+                  <Image
+                    src={img}
+                    alt={`Gallery image ${index + 1}`}
+                    fill
+                    className={`object-cover transition-opacity duration-300 ${
+                      loadedImages[index] ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    unoptimized
+                    priority={index < 4}
+                    onLoad={() => handleImageLoad(index)}
+                    onError={(e) => {
+                      console.error(`Error loading image ${index}:`, img);
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                </div>
+                <div className="absolute inset-0 bg-[#1F1B16]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center">
+                  <div className="p-2.5 bg-[#FDFBF7] rounded-lg text-[#641526] border border-[#1F1B16]/10">
+                    <Maximize2 className="w-5 h-5" strokeWidth={1.5} />
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {!loading && !hasMore && images.length > 0 && (
+          <div className="text-center pt-10 text-sm text-[#7B7266]">
+            {isEn ? "All photos have been loaded" : "सभी तस्वीरें प्रदर्शित हो चुकी हैं"}
+          </div>
+        )}
+
+        <ImageModal
+          isOpen={!!selectedImage}
+          onClose={() => setSelectedImage(null)}
+          imageUrl={selectedImage}
+        />
+      </Container>
     </div>
   );
 }

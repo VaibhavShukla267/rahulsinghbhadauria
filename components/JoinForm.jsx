@@ -1,6 +1,7 @@
 "use client"
 import { toast } from "sonner"
 import siteConfig from "@/config/siteConfig";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -52,6 +53,8 @@ const states = [
 ];
 
 export default function FormComponent() {
+  const { language } = useTranslation();
+  const isEn = language === "en";
   const userId = useRef("rsb" + Date.now().toString());
   const [selectedDistrict, setSelectedDistrict] = useState("");
   const [selectedLoksabha, setSelectedLoksabha] = useState("");
@@ -311,52 +314,54 @@ export default function FormComponent() {
   return (
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" />
-      <div className="w-full max-w-4xl mx-auto my-8 px-4">
-        
-        {/* Form Outer Container */}
-        <div className="bg-white rounded-3xl shadow-xl border border-amber-900/10 overflow-hidden">
-          
-          {/* Header Banner */}
-          <div className="bg-gradient-to-r from-[#3E0D18] via-[#641526] to-[#3E0D18] text-white p-6 sm:p-8 text-center relative">
-            <div className="inline-flex items-center gap-2 bg-amber-500/20 text-amber-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 border border-amber-400/20">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>डिजिटल पंजीकरण</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">ऑनलाइन सदस्यता फॉर्म</h1>
-            <p className="text-amber-100/80 text-xs sm:text-sm mt-1 max-w-xl mx-auto">
-              राहुल सिंह भदौरिया से जुड़ें और एक शिक्षित, जागरूक एवं सशक्त समाज के निर्माण में अपना योगदान दें।
+      <div className="w-full max-w-4xl mx-auto">
+        <div className="bg-[#FDFBF7] rounded-2xl shadow-[0_1px_2px_rgba(31,27,22,0.05)] border border-[#1F1B16]/10 overflow-hidden">
+          <div className="bg-[#3E0D18] text-[#F7F3EA] p-6 sm:p-8 border-b border-[#C79A45]/30">
+            <h2 className="text-2xl sm:text-3xl text-[#FFFFFF]">
+              {isEn ? "Online Membership Form" : "ऑनलाइन सदस्यता फॉर्म"}
+            </h2>
+            <p className="text-[#F7F3EA]/80 text-sm mt-1.5 max-w-xl">
+              {isEn
+                ? "Join Rahul Singh Bhadauriya and contribute to building an educated, aware, and empowered society."
+                : "राहुल सिंह भदौरिया से जुड़ें और एक शिक्षित, जागरूक एवं सशक्त समाज के निर्माण में अपना योगदान दें।"}
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-8">
 
             {/* Read-Only Info & Membership Fee Bar */}
-            <div className="bg-amber-50/60 rounded-2xl p-4 sm:p-5 border border-amber-200/60 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="bg-[#EFE9DF]/60 rounded-xl p-4 sm:p-5 border border-[#1F1B16]/10 grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <Label className="text-xs font-bold text-amber-900 uppercase tracking-wider">पंजीकरण आईडी</Label>
-                <div className="text-sm font-mono font-bold text-gray-800 mt-1 bg-white px-3 py-1.5 rounded-lg border border-amber-200/80 shadow-xs">
+                <Label className="text-xs font-medium text-[#5E554A]">
+                  {isEn ? "Registration ID" : "पंजीकरण आईडी"}
+                </Label>
+                <div className="text-sm font-mono font-medium text-[#1F1B16] mt-1.5 bg-[#FFFFFF] px-3 py-2 rounded-lg border border-[#1F1B16]/12 tabular-nums">
                   {userId.current}
                 </div>
               </div>
               <div>
-                <Label className="text-xs font-bold text-amber-900 uppercase tracking-wider">सदस्यता प्रकार</Label>
-                <div className="text-sm font-semibold text-gray-800 mt-1 bg-white px-3 py-1.5 rounded-lg border border-amber-200/80 shadow-xs flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  नवीन सदस्य (New Member)
+                <Label className="text-xs font-medium text-[#5E554A]">
+                  {isEn ? "Membership Type" : "सदस्यता प्रकार"}
+                </Label>
+                <div className="text-sm font-medium text-[#1F1B16] mt-1.5 bg-[#FFFFFF] px-3 py-2 rounded-lg border border-[#1F1B16]/12 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#16a34a]" strokeWidth={1.5} />
+                  {isEn ? "New Member" : "नवीन सदस्य"}
                 </div>
               </div>
               <div>
-                <Label className="text-xs font-bold text-amber-900 uppercase tracking-wider">सदस्यता शुल्क चुनिए</Label>
-                <div className="flex gap-2 mt-1">
+                <Label className="text-xs font-medium text-[#5E554A]">
+                  {isEn ? "Select Membership Fee" : "सदस्यता शुल्क चुनिए"}
+                </Label>
+                <div className="flex gap-2 mt-1.5">
                   {["21", "100"].map((amt) => (
                     <button
                       key={amt}
                       type="button"
                       onClick={() => setAmount(amt)}
-                      className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all border ${
+                      className={`flex-1 h-9 px-3 rounded-lg text-xs font-medium transition-colors duration-150 border tabular-nums ${
                         amount === amt
-                          ? "bg-[#641526] text-white border-[#641526] shadow-xs"
-                          : "bg-white text-gray-700 border-amber-200 hover:bg-amber-100/50"
+                          ? "bg-[#641526] text-[#FFFFFF] border-[#641526]"
+                          : "bg-[#FFFFFF] text-[#1F1B16] border-[#1F1B16]/15 hover:bg-[#EFE9DF]"
                       }`}
                     >
                       ₹{amt}

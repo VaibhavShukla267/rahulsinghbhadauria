@@ -1,96 +1,106 @@
 "use client"
-import { Download, IdCardIcon, MousePointer2Icon, PenTool, PhoneIcon } from 'lucide-react'
-import React from 'react'
-import { TypeAnimation } from 'react-type-animation'
-import { useState } from "react";
+import { Download } from 'lucide-react';
+import React, { useState } from "react";
+import Container from '@/components/Container';
+import { useTranslation } from '@/contexts/TranslationContext';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
 import { useRouter } from 'next/navigation';
 
-
 function Page() {
-    const router = useRouter();
-    const [mobileNumber, setMobileNumber] = useState("");
-    const [isLoading, setIsLoading] = useState(false); // Added loading state
+  const router = useRouter();
+  const { language } = useTranslation();
+  const isEn = language === 'en';
+  const [mobileNumber, setMobileNumber] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
-    const handleDownload = async () => {
-        if (mobileNumber.length === 10) {
-            setIsLoading(true); // Set loading state to true
-            try {
-                const response = await fetch("/api/generateIdCard", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ mobileNumber }),
-                });
+  const handleDownload = async () => {
+    setError("");
+    if (mobileNumber.length !== 10) {
+      setError(isEn ? "Please enter a valid 10-digit mobile number." : "कृपया वैध 10-अंकीय मोबाइल नंबर दर्ज करें।");
+      return;
+    }
 
-                if (response.ok) {
-                    const resp = await response.json()
-                    localStorage.setItem("card",JSON.stringify(resp))
-                    setTimeout(()=>{
-                        setIsLoading(false); // Reset loading state
-                        router.push("/generateCard")
-                    },1000)
-                    
-                    // const blob = await response.blob();
-                    // const url = URL.createObjectURL(blob);
+    setIsLoading(true);
+    try {
+      const response = await fetch("/api/generateIdCard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mobileNumber }),
+      });
 
-                    // // Trigger download
-                    // const link = document.createElement("a");
-                    // link.href = url;
-                    // link.download = "id_card.png";
-                    // link.click();
-                    // URL.revokeObjectURL(url);
-                } else {
-                    const errorData = await response.json();
-                    alert(errorData.error || "Failed to download ID card.");
-                }
-            } catch (error) {
-                console.log(error)
-                alert("An error occurred while downloading the ID card.");
-                   setIsLoading(false); // Reset loading state
-            } 
-        } else {
-            alert("Please enter a valid 10-digit mobile number.");
-        }
-    };
+      if (response.ok) {
+        const resp = await response.json();
+        localStorage.setItem("card", JSON.stringify(resp));
+        setTimeout(() => {
+          setIsLoading(false);
+          router.push("/generateCard");
+        }, 600);
+      } else {
+        const errorData = await response.json();
+        setError(errorData.error || (isEn ? "Failed to download membership card." : "सदस्यता कार्ड डाउनलोड करने में विफल।"));
+        setIsLoading(false);
+      }
+    } catch (err) {
+      setError(isEn ? "An error occurred while downloading the card." : "कार्ड डाउनलोड करते समय त्रुटि हुई।");
+      setIsLoading(false);
+    }
+  };
 
-    return (
-        <div className='min-h-screen flex flex-col items-center justify-evenly'>
-            <div className="flex items-center flex-col">
-                <h1 className="text-4xl font-bold pt-10 pb-8"><IdCardIcon></IdCardIcon> सदास्यता कार्ड</h1>
-                <div className="w-[100px] h-[10px] bg-primary rounded-3xl mb-8 relative -top-4"></div>
-            </div>
-
-            <div className="text-xl md:text-3xl font-bold pb-16 pt-8  md:w-auto px-2  mb-8 shadow-xl">
-                <h1 className="flex items-center gap-x-2 justify-center mb-8 px-4 py-2">
-                    <Download className="relative -top-0.5" />
-                    पूराना सदास्यता कार्ड डाउनलोड करें
-                </h1>
-                <div className="flex items-center justify-center">
-                    <Card className="w-full p-4">
-                        <CardContent>
-                            <h2 className="text-xl font-semibold mb-4">Download Card</h2>
-                            <Input
-                                type="tel"
-                                placeholder="Enter your mobile number"
-                                value={mobileNumber}
-                                onChange={(e) => setMobileNumber(e.target.value)}
-                                className="mb-4"
-                            />
-                            <Button 
-                                onClick={handleDownload} 
-                                className="w-full" 
-                                disabled={isLoading} // Disable button when loading
-                            >
-                                {isLoading ? "Downloading..." : "Download"} {/* Show loading text */}
-                            </Button>
-                        </CardContent>
-                    </Card>
-                </div>
-            </div>
+  return (
+    <div className="py-12 sm:py-16">
+      <Container>
+        <div className="max-w-lg mx-auto mb-8 border-b border-[#C79A45]/40 pb-4">
+          <div className="flex items-center gap-2 text-sm font-medium text-[#7B7266] mb-1.5">
+            <span className="w-2 h-2 bg-[#641526] rounded-[1px] shrink-0" aria-hidden="true" />
+            <span>{isEn ? "Membership Card" : "सदस्यता कार्ड"}</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl text-[#1F1B16] leading-tight">
+            {isEn ? "Download Membership Card" : "सदस्यता कार्ड डाउनलोड करें"}
+          </h1>
         </div>
-    )
+
+        <div className="max-w-lg mx-auto bg-[#FDFBF7] rounded-2xl p-6 sm:p-8 border border-[#1F1B16]/10 shadow-[0_1px_2px_rgba(31,27,22,0.05)]">
+          <div className="space-y-4">
+            <div>
+              <Label className="text-xs font-medium text-[#5E554A]">
+                {isEn ? "Registered Mobile Number *" : "पंजीकृत मोबाइल नंबर *"}
+              </Label>
+              <Input
+                type="tel"
+                maxLength={10}
+                placeholder={isEn ? "Enter 10-digit mobile number" : "10-अंकीय मोबाइल नंबर दर्ज करें"}
+                value={mobileNumber}
+                onChange={(e) => setMobileNumber(e.target.value)}
+                className="mt-1.5 h-10 bg-[#FFFFFF] border-[#1F1B16]/15 focus-visible:border-[#641526] rounded-lg"
+              />
+            </div>
+
+            {error && (
+              <p className="text-xs text-[#dc2626] bg-[#dc2626]/8 p-2.5 rounded-lg border border-[#dc2626]/20">
+                {error}
+              </p>
+            )}
+
+            <Button
+              onClick={handleDownload}
+              className="w-full h-11 bg-[#641526] hover:bg-[#3E0D18] text-[#FFFFFF] font-medium rounded-lg transition-colors duration-150 flex items-center justify-center gap-2"
+              disabled={isLoading}
+            >
+              <Download className="w-4 h-4 text-[#E4C77A]" strokeWidth={1.5} />
+              <span>
+                {isLoading
+                  ? (isEn ? "Downloading" : "डाउनलोड हो रहा है")
+                  : (isEn ? "Download Card" : "कार्ड डाउनलोड करें")}
+              </span>
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </div>
+  );
 }
 
-export default Page
+export default Page;

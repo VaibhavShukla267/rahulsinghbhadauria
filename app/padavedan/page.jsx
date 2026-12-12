@@ -1,13 +1,13 @@
 "use client"
 import React, { useState, useRef } from "react";
 import { useTranslation } from '@/contexts/TranslationContext';
-import { TypeAnimation } from 'react-type-animation';
+import Container from "@/components/Container";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { PenTool, User, Briefcase, MapPin, Calendar, CheckCircle2, ShieldCheck } from "lucide-react";
+import { User, Briefcase, MapPin, CheckCircle2 } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import districts from "@/utils/data"; 
 import positions from "@/utils/karyakarniData";
@@ -95,7 +95,8 @@ const states = [
 ];
 
 function Page() {
-    const { t } = useTranslation();
+    const { language } = useTranslation();
+    const isEn = language === 'en';
     const serialNumberRef = useRef("RSB" + Date.now().toString());
     
     const [name, setName] = useState("");
@@ -294,50 +295,47 @@ function Page() {
     const showUrbanOption = selectedDistrict && districts[selectedDistrict]?.nagar_nikay?.ward?.length > 0;
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-amber-50/40 via-white to-amber-50/20 py-10 px-4">
-            
-            {/* Animated Title */}
-            <div className="flex justify-center mb-8">
-                <div className="inline-flex items-center gap-2 bg-[#641526] text-white px-6 py-3 rounded-2xl shadow-md border border-amber-500/20 font-extrabold text-lg sm:text-2xl">
-                    <PenTool className="w-5 h-5 text-[#C79A45]" />
-                    <TypeAnimation
-                        sequence={['पद आवेदन फॉर्म', 5000, 'Position Application Form', 3000]}
-                        wrapper="span" speed={50} repeat={Infinity}
-                    />
-                </div>
-            </div>
-
-            {/* Form Container */}
-            <div className="w-full max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-amber-900/10 overflow-hidden">
-                <div className="bg-gradient-to-r from-[#3E0D18] via-[#641526] to-[#3E0D18] text-white p-6 sm:p-8 text-center">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold">संगठनात्मक पद हेतु आवेदन पत्र</h2>
-                    <p className="text-amber-100/80 text-xs sm:text-sm mt-1 max-w-lg mx-auto">
-                        संगठन की विभिन्न जिम्मेदारियों एवं पदों हेतु अपने विवरण दर्ज करें।
+        <div className="py-12 sm:py-16">
+            <Container>
+                <div className="max-w-4xl mx-auto mb-8 border-b border-[#C79A45]/40 pb-4">
+                    <div className="flex items-center gap-2 text-sm font-medium text-[#7B7266] mb-1.5">
+                        <span className="w-2 h-2 bg-[#641526] rounded-[1px] shrink-0" aria-hidden="true" />
+                        <span>{isEn ? "Organizational Role" : "संगठनात्मक दायित्व"}</span>
+                    </div>
+                    <h1 className="text-3xl sm:text-4xl text-[#1F1B16] leading-tight">
+                        {isEn ? "Position Application Form" : "पद आवेदन फॉर्म"}
+                    </h1>
+                    <p className="text-sm text-[#5E554A] mt-2">
+                        {isEn
+                            ? "Submit your details for various organizational roles and responsibilities."
+                            : "संगठन की विभिन्न जिम्मेदारियों एवं पदों हेतु अपने विवरण दर्ज करें।"}
                     </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-8">
+                {/* Form Container */}
+                <div className="w-full max-w-4xl mx-auto bg-[#FDFBF7] rounded-2xl shadow-[0_1px_2px_rgba(31,27,22,0.05)] border border-[#1F1B16]/10 overflow-hidden">
+                    <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-8">
 
-                    {/* Registration ID & Date */}
-                    <div className="bg-amber-50/60 rounded-2xl p-4 border border-amber-200/60 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <Label className="text-xs font-bold text-amber-900 uppercase">आवेदन संख्या (Ref. No.)</Label>
-                            <div className="text-sm font-mono font-bold text-gray-800 mt-1 bg-white px-3 py-1.5 rounded-lg border border-amber-200">
-                                {serialNumberRef.current}
+                        {/* Registration ID & Date */}
+                        <div className="bg-[#EFE9DF]/60 rounded-xl p-4 border border-[#1F1B16]/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <Label className="text-xs font-medium text-[#5E554A]">आवेदन संख्या (Ref. No.)</Label>
+                                <div className="text-sm font-mono font-medium text-[#1F1B16] mt-1.5 bg-[#FFFFFF] px-3 py-2 rounded-lg border border-[#1F1B16]/12 tabular-nums">
+                                    {serialNumberRef.current}
+                                </div>
+                            </div>
+                            <div>
+                                <Label htmlFor="application_date" className="text-xs font-medium text-[#5E554A]">आवेदन तिथि *</Label>
+                                <Input
+                                    id="application_date"
+                                    type="date"
+                                    value={applicationDate}
+                                    onChange={(e) => setApplicationDate(e.target.value)}
+                                    className="mt-1.5 h-10 bg-[#FFFFFF] border-[#1F1B16]/15 focus-visible:border-[#641526] rounded-lg"
+                                />
+                                {errors.applicationDate && <p className="text-xs text-[#dc2626] mt-1">{errors.applicationDate}</p>}
                             </div>
                         </div>
-                        <div>
-                            <Label htmlFor="application_date" className="text-xs font-bold text-amber-900 uppercase">आवेदन तिथि *</Label>
-                            <Input
-                                id="application_date"
-                                type="date"
-                                value={applicationDate}
-                                onChange={(e) => setApplicationDate(e.target.value)}
-                                className="mt-1 bg-white border-amber-200 focus:border-[#641526]"
-                            />
-                            {errors.applicationDate && <p className="text-xs text-red-600 font-medium mt-1">{errors.applicationDate}</p>}
-                        </div>
-                    </div>
 
                     {/* Section 1: Applicant Info */}
                     <div className="space-y-4">
@@ -563,17 +561,20 @@ function Page() {
                         </div>
                     )}
 
-                    <div className="pt-2 flex justify-end border-t border-amber-100">
+                    <div className="pt-4 flex justify-end border-t border-[#1F1B16]/8">
                         <Button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full sm:w-auto bg-[#641526] hover:bg-[#3E0D18] text-white px-8 py-3 text-sm font-extrabold rounded-xl shadow-md transition-all active:scale-[0.99] cursor-pointer"
+                            className="w-full sm:w-auto h-11 bg-[#641526] hover:bg-[#3E0D18] text-[#FFFFFF] px-8 text-sm font-medium rounded-lg transition-colors duration-150 active:scale-[0.98] cursor-pointer"
                         >
-                            {isSubmitting ? 'सबमिट कर रहे हैं...' : 'आवेदन जमा करें'}
+                            {isSubmitting
+                                ? (isEn ? 'Submitting' : 'सबमिट कर रहे हैं')
+                                : (isEn ? 'Submit Application' : 'आवेदन जमा करें')}
                         </Button>
                     </div>
                 </form>
             </div>
+            </Container>
         </div>
     );
 }

@@ -1,6 +1,7 @@
 "use client"
 import { toast } from "sonner"
 import siteConfig from "@/config/siteConfig";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -52,6 +53,8 @@ const states = [
 ];
 
 export default function FormComponent() {
+  const { language } = useTranslation();
+  const isEn = language === "en";
   const userId = useRef("rsb" + Date.now().toString());
   const [selectedDistrict, setSelectedDistrict] = useState("");
   const [donateAmount, setdonateAmount] = useState("251");
@@ -303,47 +306,51 @@ export default function FormComponent() {
   return (
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" />
-      <div className="w-full max-w-4xl mx-auto my-8 px-4">
-        <div className="bg-white rounded-3xl shadow-xl border border-amber-900/10 overflow-hidden">
-          
-          {/* Header Banner */}
-          <div className="bg-gradient-to-r from-[#3E0D18] via-[#641526] to-[#3E0D18] text-white p-6 sm:p-8 text-center relative">
-            <div className="inline-flex items-center gap-2 bg-amber-500/20 text-amber-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 border border-amber-400/20">
-              <Award className="w-3.5 h-3.5 text-amber-300" />
-              <span>विशेष सदस्यता</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">सक्रिय सदस्य फॉर्म</h1>
-            <p className="text-amber-100/80 text-xs sm:text-sm mt-1 max-w-xl mx-auto">
-              सामाजिक परिवर्तन, युवा अधिकार एवं जनसेवा अभियानों में अग्रिम भूमिका निभाने के लिए सक्रिय सदस्य के रूप में जुड़ें।
+      <div className="w-full max-w-4xl mx-auto">
+        <div className="bg-[#FDFBF7] rounded-2xl shadow-[0_1px_2px_rgba(31,27,22,0.05)] border border-[#1F1B16]/10 overflow-hidden">
+          <div className="bg-[#3E0D18] text-[#F7F3EA] p-6 sm:p-8 border-b border-[#C79A45]/30">
+            <h2 className="text-2xl sm:text-3xl text-[#FFFFFF]">
+              {isEn ? "Active Member Form" : "सक्रिय सदस्य फॉर्म"}
+            </h2>
+            <p className="text-[#F7F3EA]/80 text-sm mt-1.5 max-w-xl">
+              {isEn
+                ? "Join as an active member to take a leading role in social change, youth rights, and public service campaigns."
+                : "सामाजिक परिवर्तन, युवा अधिकार एवं जनसेवा अभियानों में अग्रिम भूमिका निभाने के लिए सक्रिय सदस्य के रूप में जुड़ें।"}
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-8">
 
             {/* Read-Only Info & Amount Input Bar */}
-            <div className="bg-amber-50/60 rounded-2xl p-4 sm:p-5 border border-amber-200/60 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="bg-[#EFE9DF]/60 rounded-xl p-4 sm:p-5 border border-[#1F1B16]/10 grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <Label className="text-xs font-bold text-amber-900 uppercase tracking-wider">पंजीकरण आईडी</Label>
-                <div className="text-sm font-mono font-bold text-gray-800 mt-1 bg-white px-3 py-1.5 rounded-lg border border-amber-200/80 shadow-xs">
+                <Label className="text-xs font-medium text-[#5E554A]">
+                  {isEn ? "Registration ID" : "पंजीकरण आईडी"}
+                </Label>
+                <div className="text-sm font-mono font-medium text-[#1F1B16] mt-1.5 bg-[#FFFFFF] px-3 py-2 rounded-lg border border-[#1F1B16]/12 tabular-nums">
                   {userId.current}
                 </div>
               </div>
               <div>
-                <Label className="text-xs font-bold text-amber-900 uppercase tracking-wider">सदस्यता श्रेणी</Label>
-                <div className="text-sm font-semibold text-gray-800 mt-1 bg-white px-3 py-1.5 rounded-lg border border-amber-200/80 shadow-xs flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-amber-600" />
-                  सक्रिय सदस्य (Active Member)
+                <Label className="text-xs font-medium text-[#5E554A]">
+                  {isEn ? "Membership Category" : "सदस्यता श्रेणी"}
+                </Label>
+                <div className="text-sm font-medium text-[#1F1B16] mt-1.5 bg-[#FFFFFF] px-3 py-2 rounded-lg border border-[#1F1B16]/12 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#C79A45]" strokeWidth={1.5} />
+                  {isEn ? "Active Member" : "सक्रिय सदस्य"}
                 </div>
               </div>
               <div>
-                <Label htmlFor="donateAmount" className="text-xs font-bold text-amber-900 uppercase tracking-wider">सहयोग राशि (₹) *</Label>
+                <Label htmlFor="donateAmount" className="text-xs font-medium text-[#5E554A]">
+                  {isEn ? "Contribution Amount (₹) *" : "सहयोग राशि (₹) *"}
+                </Label>
                 <Input
                   id="donateAmount"
                   type="number"
                   min="251"
                   value={donateAmount}
                   onChange={(e) => setdonateAmount(e.target.value)}
-                  className="mt-1 bg-white border-amber-200 focus:border-[#641526] font-bold text-gray-800"
+                  className="mt-1.5 h-10 bg-[#FFFFFF] border-[#1F1B16]/15 focus-visible:border-[#641526] font-medium text-[#1F1B16] rounded-lg tabular-nums"
                 />
               </div>
             </div>

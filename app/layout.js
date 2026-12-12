@@ -9,13 +9,13 @@ import siteConfig from "@/config/siteConfig";
 
 const notoSerifDevanagari = Noto_Serif_Devanagari({
   variable: "--font-noto-serif-devanagari",
-  subsets: ["devanagari"],
-  weight: ["400", "700"],
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600"],
 });
 
 const tiroDevanagariHindi = Tiro_Devanagari_Hindi({
   variable: "--font-tiro-devanagari-hindi",
-  subsets: ["devanagari"],
+  subsets: ["devanagari", "latin"],
   weight: "400",
 });
 
@@ -38,7 +38,7 @@ export const metadata = {
     siteName: siteConfig.organizationNameEn,
     images: [
       {
-        url: "/Hero%20image.png",
+        url: "/hero-banner.png",
         width: 1200,
         height: 630,
         alt: siteConfig.organizationNameEn,
@@ -51,7 +51,7 @@ export const metadata = {
     card: "summary_large_image",
     title: siteConfig.organizationNameEn,
     description: "Official web portal of Rahul Singh Bhadauriya",
-    images: ["/Hero%20image.png"],
+    images: ["/hero-banner.png"],
   },
 };
 

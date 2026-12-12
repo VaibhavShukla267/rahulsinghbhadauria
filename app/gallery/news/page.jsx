@@ -1,112 +1,140 @@
-// in /app/gallery/news/page.js
-
 "use client"
 import { getNews } from '@/utils/galleryData'
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
+import Container from '@/components/Container'
 import { Skeleton } from "@/components/ui/skeleton"
-import { Newspaper, PlayCircle } from 'lucide-react'
+import { ArrowRight, Maximize2, PlayCircle } from 'lucide-react'
 import { useTranslation } from '@/contexts/TranslationContext'
-import { NewsModalDetail } from '@/components/NewsModalDetail' 
+import { NewsModalDetail } from '@/components/NewsModalDetail'
 
 function NewsGalleryPage() {
-    const { t } = useTranslation();
-    const [newsItems, setNewsItems] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [selectedNews, setSelectedNews] = useState(null); 
+  const { t, language } = useTranslation();
+  const isEn = language === 'en';
+  const [newsItems, setNewsItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [selectedNews, setSelectedNews] = useState(null);
 
-    useEffect(() => {
-        // ... (fetchNews function remains the same)
-        const fetchNews = async () => {
-            try {
-                const res = await getNews();
-                if (!res || res.length === 0) {
-                    setError('No news articles found.');
-                } else {
-                    setNewsItems(res);
-                }
-            } catch (err) {
-                setError('Failed to load news articles.');
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchNews();
-    }, []);
+  useEffect(() => {
+    const fetchNews = async () => {
+      try {
+        const res = await getNews();
+        if (!res || res.length === 0) {
+          setError('No news articles found.');
+        } else {
+          setNewsItems(res);
+        }
+      } catch (err) {
+        setError('Failed to load news articles.');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchNews();
+  }, []);
 
-    if (error) {
-        return <div className="min-h-screen flex items-center justify-center text-red-600">{error}</div>;
-    }
-
+  if (error) {
     return (
-        <>
-            <div className="container mx-auto px-4 py-8">
-                <div className="flex items-center flex-col">
-                    <h1 className="text-4xl font-bold pt-10 pb-8"><Newspaper className="inline-block mr-2" />{t('gallery.newsGallery')}</h1>
-                    <div className="w-24 h-2.5 bg-primary rounded-full mb-10 relative -top-4"></div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-                    {loading ? (
-                        Array.from({ length: 6 }).map((_, index) => (
-                            // ... (Skeleton loading state remains the same)
-                            <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden">
-                                <Skeleton className="w-full h-48" />
-                                <div className="p-4">
-                                    <Skeleton className="h-6 w-3/4 mb-2" />
-                                    <Skeleton className="h-4 w-full" />
-                                    <Skeleton className="h-4 w-5/6 mt-1" />
-                                </div>
-                            </div>
-                        ))
-                    ) : (
-                        newsItems.map((item, index) => (
-                            <div 
-                                key={index} 
-                                className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group cursor-pointer"
-                                onClick={() => setSelectedNews(item)} // Set selected item on click
-                            >
-                                <div className="relative w-full h-48 bg-gray-100">
-                                    {item.mediaType === 'video' ? (
-                                        <>
-                                           
-                                            <video
-                                                src={item.mediaUrl}
-                                                poster={item.thumbnailUrl} 
-                                                className="w-full h-full object-cover"
-                                                preload="metadata"
-                                            />
-                                        </>
-                                    ) : (
-                                        <Image
-                                            src={item.mediaUrl}
-                                            alt={item.title}
-                                            fill
-                                            className="object-cover"
-                                            unoptimized
-                                        />
-                                    )}
-                                </div>
-                                <div className="p-4">
-                                    <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary truncate">{item.title}</h3>
-                                    {/* Use line-clamp to limit summary to 2 lines */}
-                                    <p className="text-gray-600 text-sm line-clamp-2">{item.summary}</p>
-                                </div>
-                            </div>
-                        ))
-                    )}
-                </div>
-            </div>
-
-            {/* Render the Modal */}
-            <NewsModalDetail
-                isOpen={!!selectedNews} 
-                newsItem={selectedNews} 
-                onClose={() => setSelectedNews(null)} 
-            />
-        </>
+      <div className="py-24 flex items-center justify-center">
+        <Container>
+          <div className="text-center bg-[#FDFBF7] rounded-xl border border-[#1F1B16]/10 p-8 max-w-md mx-auto">
+            <p className="text-sm text-[#dc2626]">{error}</p>
+          </div>
+        </Container>
+      </div>
     );
+  }
+
+  return (
+    <>
+      <div className="py-12 sm:py-16">
+        <Container>
+          <div className="mb-8 border-b border-[#C79A45]/40 pb-4">
+            <div className="flex items-center gap-2 text-sm font-medium text-[#7B7266] mb-1.5">
+              <span className="w-2 h-2 bg-[#641526] rounded-[1px] shrink-0" aria-hidden="true" />
+              <span>{t('common.gallery') || "गैलरी"}</span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl text-[#1F1B16] leading-tight">
+              {t('gallery.newsGallery')}
+            </h1>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {loading ? (
+              Array.from({ length: 6 }).map((_, index) => (
+                <div key={index} className="bg-[#FDFBF7] rounded-xl border border-[#1F1B16]/10 overflow-hidden">
+                  <Skeleton className="w-full h-52 bg-[#EFE9DF]" />
+                  <div className="p-5 space-y-3">
+                    <Skeleton className="h-6 w-3/4 bg-[#EFE9DF]" />
+                    <Skeleton className="h-4 w-full bg-[#EFE9DF]/70" />
+                  </div>
+                </div>
+              ))
+            ) : (
+              newsItems.map((item, index) => (
+                <div
+                  key={index}
+                  className="bg-[#FDFBF7] rounded-xl shadow-[0_1px_2px_rgba(31,27,22,0.05)] border border-[#1F1B16]/10 hover:border-[#C79A45]/60 overflow-hidden transition-colors duration-150 group cursor-pointer flex flex-col justify-between"
+                  onClick={() => setSelectedNews(item)}
+                >
+                  <div>
+                    <div className="relative w-full h-52 bg-[#EFE9DF] overflow-hidden">
+                      {item.mediaType === 'video' ? (
+                        <div className="relative w-full h-full">
+                          <video
+                            src={item.mediaUrl}
+                            poster={item.thumbnailUrl}
+                            className="w-full h-full object-cover"
+                            preload="metadata"
+                          />
+                          <div className="absolute inset-0 bg-[#1F1B16]/35 flex items-center justify-center">
+                            <PlayCircle className="w-12 h-12 text-[#FFFFFF]" strokeWidth={1.5} />
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <Image
+                            src={item.mediaUrl}
+                            alt={item.title}
+                            fill
+                            className="object-cover"
+                            unoptimized
+                          />
+                          <div className="absolute inset-0 bg-[#1F1B16]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center text-[#FFFFFF] text-xs font-medium gap-1.5">
+                            <Maximize2 className="w-4 h-4 text-[#E4C77A]" strokeWidth={1.5} />
+                            <span>{isEn ? "View Details" : "विवरण देखें"}</span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                    <div className="p-5">
+                      <h2 className="text-lg text-[#1F1B16] mb-2 group-hover:text-[#641526] transition-colors duration-150 line-clamp-2 leading-snug">
+                        {isEn && item.titleEn ? item.titleEn : item.title}
+                      </h2>
+                      <p className="text-[#5E554A] text-sm line-clamp-3 leading-relaxed">
+                        {isEn && item.summaryEn ? item.summaryEn : item.summary}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-5 pb-5 pt-1 flex items-center gap-1.5 text-sm font-medium text-[#641526]">
+                    <span>{isEn ? "Read Details" : "विवरण पढ़ें"}</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </Container>
+      </div>
+
+      <NewsModalDetail
+        isOpen={!!selectedNews}
+        newsItem={selectedNews}
+        onClose={() => setSelectedNews(null)}
+      />
+    </>
+  );
 }
 
 export default NewsGalleryPage;

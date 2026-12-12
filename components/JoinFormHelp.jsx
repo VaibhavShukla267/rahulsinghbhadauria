@@ -1,6 +1,7 @@
 "use client"
 import { toast } from "sonner"
 import siteConfig from "@/config/siteConfig";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -51,6 +52,8 @@ const states = [
 ];
 
 export default function FormComponent() {
+  const { language } = useTranslation();
+  const isEn = language === "en";
   const userId = useRef("rsb" + Date.now().toString());
   const [selectedDistrict, setSelectedDistrict] = useState("");
   const [donateAmount, setdonateAmount] = useState("200");
@@ -233,27 +236,25 @@ export default function FormComponent() {
   return (
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" />
-      <div className="w-full max-w-4xl mx-auto my-8 px-4">
-        <div className="bg-white rounded-3xl shadow-xl border border-amber-900/10 overflow-hidden">
-          
-          {/* Header Banner */}
-          <div className="bg-gradient-to-r from-[#3E0D18] via-[#641526] to-[#3E0D18] text-white p-6 sm:p-8 text-center relative">
-            <div className="inline-flex items-center gap-2 bg-amber-500/20 text-amber-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 border border-amber-400/20">
-              <HeartHandshake className="w-3.5 h-3.5 text-amber-300" />
-              <span>सहयोग एवं दान (Donation)</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">सहयोग फॉर्म (Donation Form)</h1>
-            <p className="text-amber-100/80 text-xs sm:text-sm mt-1 max-w-xl mx-auto">
-              सामाजिक सुधार, शिक्षा प्रसार एवं राहत सामग्री अभियानों हेतु अपना स्वेच्छिक सहयोग प्रदान करें।
+      <div className="w-full max-w-4xl mx-auto">
+        <div className="bg-[#FDFBF7] rounded-2xl shadow-[0_1px_2px_rgba(31,27,22,0.05)] border border-[#1F1B16]/10 overflow-hidden">
+          <div className="bg-[#3E0D18] text-[#F7F3EA] p-6 sm:p-8 border-b border-[#C79A45]/30">
+            <h2 className="text-2xl sm:text-3xl text-[#FFFFFF]">
+              {isEn ? "Contribution Form" : "सहयोग फॉर्म"}
+            </h2>
+            <p className="text-[#F7F3EA]/80 text-sm mt-1.5 max-w-xl">
+              {isEn
+                ? "Provide your voluntary support for social reform, education, and community relief initiatives."
+                : "सामाजिक सुधार, शिक्षा प्रसार एवं राहत सामग्री अभियानों हेतु अपना स्वेच्छिक सहयोग प्रदान करें।"}
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-8">
 
             {/* Quick Amount Selector */}
-            <div className="bg-amber-50/60 rounded-2xl p-5 border border-amber-200/60 space-y-3">
-              <Label htmlFor="donateAmount" className="text-xs font-bold text-amber-900 uppercase tracking-wider block">
-                सहयोग राशि चुनें या दर्ज करें (₹) *
+            <div className="bg-[#EFE9DF]/60 rounded-xl p-5 border border-[#1F1B16]/10 space-y-3">
+              <Label htmlFor="donateAmount" className="text-xs font-medium text-[#5E554A] block">
+                {isEn ? "Select or enter contribution amount (₹) *" : "सहयोग राशि चुनें या दर्ज करें (₹) *"}
               </Label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {["200", "500", "1000", "2100"].map((amt) => (
@@ -261,17 +262,17 @@ export default function FormComponent() {
                     key={amt}
                     type="button"
                     onClick={() => setdonateAmount(amt)}
-                    className={`py-2 px-3 rounded-xl text-sm font-extrabold transition-all border ${
+                    className={`h-10 px-3 rounded-lg text-sm font-medium transition-colors duration-150 border tabular-nums ${
                       donateAmount === amt
-                        ? "bg-[#641526] text-white border-[#641526] shadow-sm"
-                        : "bg-white text-gray-800 border-amber-200 hover:bg-amber-100/50"
+                        ? "bg-[#641526] text-[#FFFFFF] border-[#641526]"
+                        : "bg-[#FFFFFF] text-[#1F1B16] border-[#1F1B16]/15 hover:bg-[#EFE9DF]"
                     }`}
                   >
                     ₹{amt}
                   </button>
                 ))}
               </div>
-              <div className="pt-2">
+              <div className="pt-1">
                 <Input
                   id="donateAmount"
                   type="number"
@@ -279,7 +280,7 @@ export default function FormComponent() {
                   placeholder="अन्य राशि (₹)"
                   value={donateAmount}
                   onChange={(e) => setdonateAmount(e.target.value)}
-                  className="bg-white border-amber-200 focus:border-[#641526] font-bold text-gray-800 rounded-xl"
+                  className="h-10 bg-[#FFFFFF] border-[#1F1B16]/15 focus-visible:border-[#641526] font-medium text-[#1F1B16] rounded-lg tabular-nums"
                 />
               </div>
             </div>

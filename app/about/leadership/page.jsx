@@ -2,18 +2,17 @@
 import Container from '@/components/Container';
 import { useTranslation } from '@/contexts/TranslationContext';
 import React from 'react';
-import { Award, UserCheck, Sparkles } from 'lucide-react';
 
 function Page() {
   const { t } = useTranslation();
-  
+
   const leaders = [
     {
       name: t('leadership.kalamName'),
       role: t('leadership.kalamRole'),
       quote: t('leadership.kalamQuote'),
       tag: t('leadership.kalamTag'),
-      image: "/galaryImage/Abdul kalam.png"
+      image: "/galaryImage/Abdul%20kalam.png"
     },
     {
       name: t('leadership.atalName'),
@@ -27,71 +26,61 @@ function Page() {
       role: t('leadership.bhagatRole'),
       quote: t('leadership.bhagatQuote'),
       tag: t('leadership.bhagatTag'),
-      image: "/galaryImage/Bhagat singh.png"
+      image: "/galaryImage/Bhagat%20singh.png"
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50/40 via-white to-amber-50/20 py-10">
-      <div className="flex items-center flex-col text-center mb-8 px-4">
-        <div className="flex items-center gap-2 text-[#641526] font-bold text-xs sm:text-sm uppercase tracking-widest mb-1">
-          <Award className="w-4 h-4 text-[#C79A45]" />
-          <span>{t('leadership.heading')}</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#641526]">
-          {t('leadership.subheading')}
-        </h1>
-        <div className="w-24 h-1.5 bg-[#C79A45] rounded-full mt-3"></div>
-      </div>
-
+    <div className="py-12 sm:py-16">
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-4">
+        <div className="mb-8 border-b border-[#C79A45]/40 pb-4">
+          <div className="flex items-center gap-2 text-sm font-medium text-[#7B7266] mb-1.5">
+            <span className="w-2 h-2 bg-[#641526] rounded-[1px] shrink-0" aria-hidden="true" />
+            <span>{t('leadership.heading')}</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl text-[#1F1B16] leading-tight">
+            {t('leadership.subheading')}
+          </h1>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {leaders.map((leader, index) => (
-            <div 
-              key={index} 
-              className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl border border-amber-900/10 transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between group"
+            <div
+              key={index}
+              className="bg-[#FDFBF7] rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(31,27,22,0.05)] border border-[#1F1B16]/10 flex flex-col justify-between"
             >
               <div>
-                <div className="relative w-full h-80 bg-amber-50 overflow-hidden">
+                <div className="relative w-full aspect-[4/5] bg-[#EFE9DF] overflow-hidden">
                   <img
                     src={leader.image}
                     alt={leader.name}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    onError={(e) => {
-                      e.target.src = leader.image.replace(/ /g, '%20');
-                    }}
+                    className="w-full h-full object-cover object-top"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                  
-                  <div className="absolute bottom-3 left-4 right-4 text-white z-10">
-                    <span className="inline-block bg-[#C79A45] text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1 shadow-xs">
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1F1B16]/85 via-[#1F1B16]/35 to-transparent" />
+
+                  <div className="absolute bottom-4 left-4 right-4 text-[#FFFFFF]">
+                    <span className="inline-block text-[#E4C77A] text-xs font-medium mb-1">
                       {leader.tag}
                     </span>
-                    <h2 className="text-xl font-extrabold drop-shadow-md text-amber-100 leading-tight">
+                    <h2 className="text-xl text-[#FFFFFF] leading-tight">
                       {leader.name}
                     </h2>
-                    <p className="text-xs text-amber-200 font-medium drop-shadow-xs">
+                    <p className="text-xs text-[#F7F3EA]/80 mt-0.5">
                       {leader.role}
                     </p>
                   </div>
                 </div>
 
-                <div className="p-6 bg-white">
-                  <div className="flex gap-2">
-                    <Sparkles className="w-4 h-4 text-[#C79A45] shrink-0 mt-1" />
-                    <p className="text-gray-700 text-sm italic leading-relaxed font-serif">
-                      "{leader.quote}"
-                    </p>
-                  </div>
+                <div className="p-5">
+                  <p className="text-[#5E554A] text-sm leading-relaxed border-l-2 border-[#C79A45] pl-3.5">
+                    "{leader.quote}"
+                  </p>
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-2 border-t border-amber-100/60 flex items-center justify-between text-xs font-semibold text-[#641526]">
-                <span className="flex items-center gap-1">
-                  <UserCheck className="w-3.5 h-3.5 text-[#C79A45]" />
-                  {t('leadership.badge')}
-                </span>
-                <span className="w-2 h-2 rounded-full bg-[#C79A45]"></span>
+              <div className="px-5 py-3.5 border-t border-[#1F1B16]/8 flex items-center justify-between text-xs font-medium text-[#7B7266]">
+                <span>{t('leadership.badge')}</span>
+                <span className="w-1.5 h-1.5 rounded-[1px] bg-[#641526]" aria-hidden="true" />
               </div>
             </div>
           ))}

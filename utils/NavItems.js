@@ -36,13 +36,13 @@ const generateNavItems = () => {
     const items = [
         {
             name: t("common.home"),
-            icon: <Home className="w-4 relative -top-0.5" />,
+            icon: <Home className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
             link: "/",
             content: null
         },
         {
             name: t("common.about"),
-            icon: <BookOpen className="w-4 relative -top-0.5" />,
+            icon: <BookOpen className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
             link: "/about",
             content: [
                 {
@@ -62,18 +62,18 @@ const generateNavItems = () => {
         {
             name: t("common.gallery"),
             link: null,
-            icon: <Image className="w-4 relative -top-0.5" />,
+            icon: <Image className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
             content: galleryContent
         },
         {
             name: t("common.contact"),
-            icon: <Contact className="w-4 relative -top-0.5" />,
+            icon: <Contact className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
             link: "/contact",
             content: null
         },
         {
             name: t("common.grivences"),
-            icon: <FileUser className="w-4 relative -top-0.5" />,
+            icon: <FileUser className="w-4 h-4 shrink-0" strokeWidth={1.5} />,
             link: "/grivences",
             content: null
         }

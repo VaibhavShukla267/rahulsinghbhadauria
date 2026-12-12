@@ -1,20 +1,23 @@
 "use client"
 import React from 'react';
-import { languageService } from "@/utils/languageService";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 export const LanguageSwitcher = () => {
+  const { language, setLanguage } = useTranslation();
+
   const handleLanguageChange = (event) => {
-    languageService.setLanguage(event.target.value); // Update the language
+    setLanguage(event.target.value);
   };
 
   return (
     <select
+      aria-label="Language"
       onChange={handleLanguageChange}
-      defaultValue={languageService.getCurrentLanguage()}
-      className="bg-white text-gray-800 font-medium text-xs sm:text-base rounded px-2 py-1 shadow-md"
+      value={language || "hi"}
+      className="h-7 bg-[#641526] text-[#F7F3EA] font-medium text-xs rounded-md px-2 border border-[#C79A45]/35 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C79A45]/50 transition-colors duration-150"
     >
-      <option value="en">English</option>
-      <option value="hi">हिंदी</option>
+      <option value="en" className="bg-[#FDFBF7] text-[#1F1B16]">English</option>
+      <option value="hi" className="bg-[#FDFBF7] text-[#1F1B16]">हिंदी</option>
     </select>
   );
 };

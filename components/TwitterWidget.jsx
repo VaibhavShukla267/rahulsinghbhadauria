@@ -1,111 +1,202 @@
 "use client"
 import React from 'react';
-import { MousePointerClickIcon } from 'lucide-react';
-import { TypeAnimation } from 'react-type-animation';
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import siteConfig from '@/config/siteConfig';
-import Link from 'next/link';
-import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from 'react-icons/fa';
+import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa';
+
+const recentFacebookPosts = [
+  {
+    image: "/galaryNews/newspaper1.png",
+    textHi: "सामाजिक न्याय, शिक्षा और जनसेवा के संकल्प के साथ जनसंवाद अभियान।",
+    textEn: "Public outreach campaign committed to social justice, education, and civic service.",
+    metaHi: "जनसेवा अभियान",
+    metaEn: "Public Service",
+  },
+  {
+    image: "/galaryImage/RSB%20IG%201.png",
+    textHi: "युवाओं के रोजगार, शिक्षा और अवसरों के लिए निरंतर प्रयास।",
+    textEn: "Continuous efforts for youth employment, education, and equal opportunities.",
+    metaHi: "युवा संवाद",
+    metaEn: "Youth Outreach",
+  },
+  {
+    image: "/galaryNews/newspaper2.png",
+    textHi: "क्षेत्रीय विकास एवं जनसमस्याओं के त्वरित निस्तारण हेतु विशेष पहल।",
+    textEn: "Focused initiative for regional development and timely grievance resolution.",
+    metaHi: "प्रेस कवरेज",
+    metaEn: "Press Coverage",
+  },
+];
+
+const recentInstagramPosts = [
+  {
+    image: "/galaryImage/RSB%20IG%201.png",
+    textHi: "जनसंवाद और युवा सशक्तिकरण — हर आवाज़ को मंच और सम्मान।",
+    textEn: "Public outreach and youth empowerment — giving every voice a platform.",
+    metaHi: "@rsb27official",
+    metaEn: "@rsb27official",
+  },
+  {
+    image: "/galaryImage/RSB%20Story.png",
+    textHi: "सेवा, समर्पण और सम्मान के साथ समाज के हर वर्ग के लिए निरंतर कार्य।",
+    textEn: "Working continuously for every section of society with service and dedication.",
+    metaHi: "@rsb27official",
+    metaEn: "@rsb27official",
+  },
+  {
+    image: "/galaryImage/RSB.png",
+    textHi: "शिक्षित और जागरूक युवा ही मजबूत समाज की नींव हैं।",
+    textEn: "Educated and aware youth are the foundation of a stronger society.",
+    metaHi: "@rsb27official",
+    metaEn: "@rsb27official",
+  },
+];
+
+const recentTwitterPosts = [
+  {
+    image: "/AboutMe.png",
+    textHi: "आज देश को नेताओं की नहीं, नेतृत्व की जरूरत है — राजनीति सत्ता नहीं, जिम्मेदारी है।",
+    textEn: "Today, the country needs leadership, not just leaders — politics is responsibility, not power.",
+    metaHi: "@rsb27official",
+    metaEn: "@rsb27official",
+  },
+  {
+    image: "/galaryNews/newspaper3.png",
+    textHi: "शिक्षा, रोजगार, विकास और सामाजिक एकता ही मजबूत भारत की नींव हैं।",
+    textEn: "Education, employment, development, and social unity are the foundation of a stronger India.",
+    metaHi: "@rsb27official",
+    metaEn: "@rsb27official",
+  },
+  {
+    image: "/president.png",
+    textHi: "जनसेवा ही मेरा धर्म, और आपका विश्वास ही मेरी ताकत।",
+    textEn: "Public service is my duty, and your trust is my strength.",
+    metaHi: "@rsb27official",
+    metaEn: "@rsb27official",
+  },
+];
 
 function TwitterWidget() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const isEn = language === "en";
+
+  const feeds = [
+    {
+      title: isEn ? "Rahul Singh Bhadauriya" : "राहुल सिंह भदौरिया",
+      handle: "facebook.com/rsb27official",
+      icon: FaFacebook,
+      href: siteConfig.socialLinks.facebook,
+      cta: isEn ? "View on Facebook" : "फेसबुक पर देखें",
+      posts: recentFacebookPosts,
+    },
+    {
+      title: isEn ? "Rahul Singh Bhadauriya" : "राहुल सिंह भदौरिया",
+      handle: "@rsb27official",
+      icon: FaInstagram,
+      href: siteConfig.socialLinks.instagram,
+      cta: isEn ? "View on Instagram" : "इंस्टाग्राम पर देखें",
+      posts: recentInstagramPosts,
+    },
+    {
+      title: isEn ? "Rahul Singh Bhadauriya" : "राहुल सिंह भदौरिया",
+      handle: "@rsb27official",
+      icon: FaTwitter,
+      href: siteConfig.socialLinks.twitter,
+      cta: isEn ? "Follow on X (Twitter)" : "X (ट्विटर) पर जुड़ें",
+      posts: recentTwitterPosts,
+    },
+  ];
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-6 md:py-12 my-4">
-      {/* Responsive Animated Header Badge */}
-      <div className="flex justify-center mb-8 md:mb-12 text-center">
-        <div className="bg-gradient-to-r from-amber-100 via-amber-200 to-amber-100 text-[#641526] border border-amber-300/80 shadow-md px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-sm sm:text-lg md:text-xl font-bold flex items-center justify-center gap-2 max-w-full">
-          <MousePointerClickIcon className="w-4 h-4 sm:w-6 sm:h-6 text-[#C79A45] shrink-0" />
-          <TypeAnimation
-            sequence={[
-              t('social.Heading1') || "Follow Us on Social Media",
-              5000,
-              t('social.Heading2') || "Join Our Community",
-              3000
-            ]}
-            wrapper="span"
-            speed={50}
-            style={{ display: 'inline-block', textAlign: 'center' }}
-            repeat={Infinity}
-          />
-        </div>
-      </div>
-
-      {/* Main Widgets Container - Centered on Mobile */}
-      <div className="flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-8 w-full max-w-5xl mx-auto">
-        {/* Facebook Page Widget Card */}
-        <div className="w-full max-w-[340px] h-[500px] bg-white rounded-2xl shadow-lg border border-amber-900/10 overflow-hidden flex flex-col items-center justify-center transition-all hover:shadow-xl shrink-0">
-          <iframe
-            src={siteConfig.founder.facebookWidgetSrc}
-            height="500"
-            className="border-none overflow-hidden w-full max-w-[340px] h-[500px]"
-            scrolling="no"
-            frameBorder="0"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            title={`${siteConfig.founder.name} Facebook Page`}
-          ></iframe>
-        </div>
-
-        {/* Instagram Widget Card */}
-        <div className="w-full max-w-[340px] h-[500px] flex flex-col justify-between items-center p-6 sm:p-8 bg-gradient-to-tr from-amber-50/80 via-pink-50/60 to-purple-50/80 rounded-2xl shadow-lg border border-pink-200/80 transition-all hover:shadow-xl shrink-0">
-          <div className="flex flex-col items-center gap-y-4 my-auto text-center">
-            {/* Instagram Logo Icon */}
-            <div className="w-20 h-20 bg-gradient-to-tr from-amber-500 via-red-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-300">
-              <svg className="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-              </svg>
-            </div>
-
-            {/* Account Details */}
-            <div>
-              <h2 className="text-xl font-extrabold text-gray-900">{siteConfig.founder.name}</h2>
-              <p className="text-sm text-pink-600 font-bold mt-0.5">@rsb27official</p>
-            </div>
-
-            <p className="text-xs text-gray-600 max-w-[250px] mt-1 leading-relaxed">
-              ताज़ा अपडेट्स, तस्वीरों एवं वीडियो के लिए इंस्टाग्राम पर फॉलो करें।
-            </p>
+    <section className="w-full py-12">
+      {/* Signature Section Header */}
+      <div className="flex flex-row justify-between items-end mb-8 border-b border-[#C79A45]/40 pb-4 gap-4">
+        <div>
+          <div className="flex items-center gap-2 text-sm font-medium text-[#7B7266] mb-1.5">
+            <span className="w-2 h-2 bg-[#641526] rounded-[1px] shrink-0" aria-hidden="true" />
+            <span>{t('footer.followUs') || "सोशल मीडिया"}</span>
           </div>
-
-          {/* Action Button */}
-          <a
-            href={siteConfig.socialLinks.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full text-center py-3 bg-gradient-to-r from-amber-500 via-pink-500 to-purple-600 hover:from-amber-600 hover:via-pink-600 hover:to-purple-700 text-white font-extrabold rounded-xl shadow-md transition-all duration-300 transform active:scale-95"
-          >
-            Visit Profile
-          </a>
+          <h2 className="text-2xl sm:text-3xl text-[#1F1B16] leading-tight">
+            {t('social.Heading1') || "जनसंवाद से जुड़ें"}
+          </h2>
         </div>
       </div>
 
-      {/* Quick Direct Social Links Bar */}
-      <div className="mt-8 pt-6 border-t border-amber-100 flex flex-col items-center gap-3">
-        <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">
-          {t('footer.followUs') || "सोशल मीडिया प्लेटफॉर्म्स"}
-        </p>
-        <div className="flex items-center gap-3">
-          {[
-            { icon: <FaFacebook className="w-5 h-5" />, href: siteConfig.socialLinks.facebook, color: "bg-blue-600 hover:bg-blue-700" },
-            { icon: <FaTwitter className="w-5 h-5" />, href: siteConfig.socialLinks.twitter, color: "bg-sky-500 hover:bg-sky-600" },
-            { icon: <FaInstagram className="w-5 h-5" />, href: siteConfig.socialLinks.instagram, color: "bg-pink-600 hover:bg-pink-700" },
-            { icon: <FaYoutube className="w-5 h-5" />, href: siteConfig.socialLinks.youtube, color: "bg-red-600 hover:bg-red-700" },
-          ].map((s, idx) => (
-            <Link
-              key={idx}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`p-3 rounded-full ${s.color} text-white shadow-md transition-all duration-300 transform hover:-translate-y-1 active:scale-90`}
+      {/* 3-Column Scrollable Social Feeds */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {feeds.map((feed, feedIdx) => {
+          const Icon = feed.icon;
+          return (
+            <div
+              key={feedIdx}
+              className="w-full h-[500px] flex flex-col justify-between p-5 bg-[#FDFBF7] rounded-xl shadow-[0_1px_2px_rgba(31,27,22,0.05)] border border-[#1F1B16]/10"
             >
-              {s.icon}
-            </Link>
-          ))}
-        </div>
+              {/* Card Header */}
+              <div className="flex items-center gap-3 pb-3.5 border-b border-[#1F1B16]/8 shrink-0">
+                <div className="w-10 h-10 bg-[#641526] rounded-lg flex items-center justify-center text-[#E4C77A] shrink-0">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-base font-medium text-[#1F1B16] truncate leading-tight">
+                    {feed.title}
+                  </h3>
+                  <p className="text-xs text-[#7B7266] mt-0.5 truncate">{feed.handle}</p>
+                </div>
+              </div>
+
+              {/* Scrollable Posts */}
+              <div className="my-3 flex-1 overflow-y-auto civic-scroll pr-1.5 space-y-3">
+                {feed.posts.map((post, idx) => (
+                  <a
+                    key={idx}
+                    href={feed.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded-lg border border-[#1F1B16]/10 bg-[#FFFFFF] hover:border-[#C79A45]/70 overflow-hidden transition-colors duration-150"
+                  >
+                    <div className="p-3 space-y-1.5">
+                      <div className="flex items-center justify-between text-xs text-[#7B7266]">
+                        <span className="font-medium text-[#641526]">
+                          {feed.title}
+                        </span>
+                        <span>{isEn ? post.metaEn : post.metaHi}</span>
+                      </div>
+                      <p className="text-xs text-[#1F1B16] leading-relaxed">
+                        {isEn ? post.textEn : post.textHi}
+                      </p>
+                    </div>
+                    <div className="relative w-full aspect-[16/9] bg-[#EFE9DF] border-t border-[#1F1B16]/8">
+                      <Image
+                        src={post.image}
+                        alt={isEn ? post.metaEn : post.metaHi}
+                        fill
+                        sizes="320px"
+                        className="object-cover object-top"
+                        unoptimized
+                      />
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              {/* Action Button */}
+              <a
+                href={feed.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full shrink-0 inline-flex items-center justify-center gap-2 h-10 bg-[#641526] hover:bg-[#3E0D18] text-[#FFFFFF] font-medium text-sm rounded-lg transition-colors duration-150 active:scale-[0.98]"
+              >
+                <span>{feed.cta}</span>
+                <ArrowUpRight className="w-4 h-4 text-[#E4C77A]" strokeWidth={1.5} />
+              </a>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
 }
 
 export default TwitterWidget;
-
